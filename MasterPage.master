@@ -1,0 +1,51 @@
+<%@ Master Language="VB" CodeFile="MasterPage.master.vb" Inherits="MasterPage" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Multi Crop Prediction, Fertilizer Recommendation </title>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+    <link href="css/style.css" rel="stylesheet" type="text/css" />
+
+    <asp:ContentPlaceHolder id="head" runat="server">
+
+<center>
+        <div class="main_block">
+            <div class="header1">
+              <div class="header2">
+                <div class="smal_menu"> <a href="#">aboutus</a> <img src="images/hd_sbar.gif" alt="" width="1" height="11"/> <a href="#">sitemap</a> <img src="images/hd_sbar.gif" alt="" width="1" height="11"/> <a href="#">contactus</a> </div>
+                <a href="#"><img src="images/logo.gif" alt=" " width="295" height="64" class="logo" /></a> </div>
+            </div>
+            <div class="hd_menu"> 
+                <a href="Default.aspx" style="margin-left:40px;">home</a> <img src="images/menu_blt.gif" alt=" " width="14" height="15"/> 
+                <a href="Chatbox.aspx"> Crop Enquiry Suggession</a> <img src="images/menu_blt.gif" alt=" " width="14" height="15"/> 
+                <a href="Chatbox_Fertilizer.aspx">Fertilizer Enquiry</a> <img src="images/menu_blt.gif" alt=" " width="14" height="15"/> 
+                <a href="#">contact us</a> </div>
+            <div class="center">
+        </div>
+
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+    <div>
+        <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server">
+        
+        </asp:ContentPlaceHolder>
+
+          <asp:ContentPlaceHolder id="ContentPlaceHolder2" runat="server">
+        <div class="footer" style="height:300px;">
+             
+            <br />  
+            <span  style="margin-left:auto; margin-right:auto; top:100px; bottom:250px;"> Copyright, All rights reserved.</span>
+            
+          </div>
+        </center>
+        </asp:ContentPlaceHolder>
+
+
+    </div>
+    </form>
+</body>
+</html>

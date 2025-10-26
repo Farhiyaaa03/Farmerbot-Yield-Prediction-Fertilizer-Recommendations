@@ -1,0 +1,59 @@
+<%@ Master Language="VB" CodeFile="AdminMS.master.vb" Inherits="AdminMS" %>
+
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <title>Multi Crop Prediction, Fertilizer Recommendation </title>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+    <link href="css/style.css" rel="stylesheet" type="text/css" />
+
+    <asp:ContentPlaceHolder id="head" runat="server">
+
+<center>
+        <div class="main_block">
+            <div class="header1">
+              <div class="header2">
+                <div class="smal_menu"> <a href="#">aboutus</a> <img src="images/hd_sbar.gif" alt="" width="1" height="11"/> <a href="#">sitemap</a> <img src="images/hd_sbar.gif" alt="" width="1" height="11"/> <a href="#">contactus</a> </div>
+                <a href="#"><img src="images/logo.gif" alt=" " width="295" height="64" class="logo" /></a> </div>
+            </div>
+            <div class="hd_menu"> 
+                
+                <a href="CropEntry.aspx">Crop Entry</a>  <img src="images/menu_blt.gif" alt=" " width="8" height="15"/> 
+                <a href="SoilEntry.aspx">Soil Entry</a>  <img src="images/menu_blt.gif" alt=" " width="8" height="15"/> 
+                <a href="Fertilizer_Entry.aspx" style="margin-left:40px;">Fert_Entry</a> <img src="images/menu_blt.gif" alt=" " width="8" height="15"/>
+                <a href="Crop_Data.aspx">Crop_Recoment</a> <img src="images/menu_blt.gif" alt=" " width="8" height="15"/> 
+                <a href="CropFertilizer.aspx">Crop_Fertilizer</a>
+                <br />
+                
+                 
+            </div>
+           
+   
+
+            
+
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+    <div>
+
+        <asp:ContentPlaceHolder id="ContentPlaceHolder3" runat="server" >
+
+        </asp:ContentPlaceHolder>
+
+          <asp:ContentPlaceHolder id="ContentPlaceHolder2" runat="server" >
+        <div class="footer" style="margin-top:25px; height:300px;">
+            <p  > Copyright, All rights reserved.</p>
+            <asp:Button ID="logout" runat="server" OnClick="Admin_logout" Text="Logout" style="float:right; margin-right:20px; " />
+          </div>
+        </center>
+        </asp:ContentPlaceHolder>
+
+
+    </div>
+    </form>
+</body>
+</html>

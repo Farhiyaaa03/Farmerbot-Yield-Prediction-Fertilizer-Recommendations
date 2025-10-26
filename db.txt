@@ -1,0 +1,131 @@
+USE [Crop_Recommended]
+GO
+/****** Object:  Table [dbo].[N_Crop_Fertilizer]    Script Date: 05/22/2022 04:37:37 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[N_Crop_Fertilizer](
+	[id] [int] IDENTITY(1,1) NOT NULL,
+	[Crop_id] [nchar](10) NOT NULL,
+	[Temparature] [nvarchar](50) NOT NULL,
+	[Humidity] [nvarchar](50) NOT NULL,
+	[Moisture] [nvarchar](1) NOT NULL CONSTRAINT [DF_Table_1_Status]  DEFAULT ('F'),
+	[Soil_id] [nchar](10) NOT NULL,
+	[Nitrogen] [nvarchar](50) NOT NULL,
+	[Potassium] [nvarchar](50) NOT NULL,
+	[Phosphorous] [nvarchar](50) NOT NULL,
+	[Fertilizer] [nvarchar](500) NOT NULL,
+ CONSTRAINT [PK_N_Crop_Fertilizer] PRIMARY KEY CLUSTERED 
+(
+	[id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[N_Soil_Type]    Script Date: 05/22/2022 04:37:50 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[N_Soil_Type](
+	[id] [int] IDENTITY(1,1) NOT NULL,
+	[Soil_Name] [nvarchar](500) NOT NULL,
+	[Soil_Des] [nvarchar](500) NOT NULL,
+ CONSTRAINT [PK_N_Soil_Type] PRIMARY KEY CLUSTERED 
+(
+	[id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[N_Fertilizer]    Script Date: 05/22/2022 04:37:49 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[N_Fertilizer](
+	[id] [int] IDENTITY(1,1) NOT NULL,
+	[Fertilizer_Name] [nvarchar](100) NOT NULL,
+	[Fertilizer_Dec] [nvarchar](20) NOT NULL,
+ CONSTRAINT [PK_N_Fertilizer] PRIMARY KEY CLUSTERED 
+(
+	[id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[N_Enquiry]    Script Date: 05/22/2022 04:37:48 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[N_Enquiry](
+	[id] [int] IDENTITY(1,1) NOT NULL,
+	[Enquiry] [nvarchar](5) NULL,
+	[Name] [nvarchar](500) NULL,
+	[N] [nchar](10) NULL,
+	[P] [nvarchar](50) NULL,
+	[K] [nvarchar](50) NULL,
+	[temperature] [nvarchar](50) NULL,
+	[humidity] [nvarchar](50) NULL,
+	[ph] [nvarchar](50) NULL,
+	[N1] [nchar](10) NULL,
+	[P1] [nvarchar](50) NULL,
+	[K1] [nvarchar](50) NULL,
+	[temperature1] [nvarchar](50) NULL,
+	[humidity1] [nvarchar](50) NULL,
+	[ph1] [nvarchar](50) NULL,
+	[loc] [nvarchar](100) NULL,
+	[phone] [nchar](10) NULL,
+	[Moisture] [nvarchar](50) NULL,
+	[Nitrogen] [nvarchar](50) NULL,
+	[Potassium] [nvarchar](50) NULL,
+	[Phosphorous] [nvarchar](50) NULL,
+	[Moisture1] [nvarchar](50) NULL,
+	[Nitrogen1] [nvarchar](50) NULL,
+	[Potassium1] [nvarchar](50) NULL,
+	[Phosphorous1] [nvarchar](50) NULL,
+	[rainfall] [nvarchar](50) NULL,
+	[rainfall1] [nvarchar](50) NULL,
+	[Crop_ID] [nvarchar](50) NULL,
+	[Seed_ID] [nvarchar](50) NULL,
+ CONSTRAINT [PK_N_Enquiry] PRIMARY KEY CLUSTERED 
+(
+	[id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[N_Crop_Per_Details]    Script Date: 05/22/2022 04:37:39 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[N_Crop_Per_Details](
+	[id] [int] IDENTITY(1,1) NOT NULL,
+	[Crop_id] [nchar](10) NULL,
+	[N] [nvarchar](50) NULL,
+	[P] [nvarchar](50) NULL,
+	[K] [nvarchar](50) NULL CONSTRAINT [DF_N_Crop_Per_Details_Status]  DEFAULT ('F'),
+	[temperature] [nvarchar](50) NULL,
+	[humidity] [nvarchar](50) NULL,
+	[ph] [nvarchar](50) NULL,
+	[rainfall] [nvarchar](50) NULL,
+ CONSTRAINT [PK_N_Crop_Per_Details] PRIMARY KEY CLUSTERED 
+(
+	[id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[N_CropDetails]    Script Date: 05/22/2022 04:37:40 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[N_CropDetails](
+	[id] [int] IDENTITY(1,1) NOT NULL,
+	[Crop_Name] [nvarchar](100) NOT NULL,
+	[Crop_Des] [nvarchar](20) NOT NULL,
+ CONSTRAINT [PK_N_CropDetails] PRIMARY KEY CLUSTERED 
+(
+	[id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
